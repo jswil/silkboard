@@ -1,3 +1,11 @@
 packages:
-  - 'apps/*'
-  - 'packages/*'
+  - "apps/*"
+  - "packages/*"
+
+# Supply-chain protections
+# Don't install versions published less than 7 days ago (in minutes).
+minimumReleaseAge: 10080
+# Refuse a version whose publishing trust is weaker than earlier versions.
+trustPolicy: no-downgrade
+# Transitive dependencies may only come from the registry (no git/tarball URLs).
+blockExoticSubdeps: true

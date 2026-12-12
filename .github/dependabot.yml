@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait a week before adopting new releases, so compromised versions are
+    # usually caught and pulled before they reach us.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     groups:
       expo:
@@ -28,3 +32,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait a week before adopting new releases, so compromised versions are
+    # usually caught and pulled before they reach us.
+    cooldown:
+      default-days: 7

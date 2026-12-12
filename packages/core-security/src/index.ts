@@ -16,7 +16,7 @@ export const LIMITS = {
 export type ValidationResult = { ok: true; value: string } | { ok: false; error: string };
 
 /** Characters that can be used to spoof text direction or hide content. */
-const UNSAFE_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F‪-‮⁦-⁩]/g;
+const UNSAFE_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g;
 
 /** Remove control and bidirectional-override characters and trim whitespace. */
 export function cleanText(input: string): string {

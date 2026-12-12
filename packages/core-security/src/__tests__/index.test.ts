@@ -11,7 +11,7 @@ import {
 
 describe('cleanText', () => {
   it('removes control and bidi override characters', () => {
-    expect(cleanText('  hello‮evil\u0007 ')).toBe('helloevil');
+    expect(cleanText('  hello\u202Eevil\u0007 ')).toBe('helloevil');
   });
 });
 
@@ -22,7 +22,7 @@ describe('title validation', () => {
 
   it('rejects empty and whitespace-only titles', () => {
     expect(validateBoardTitle('   ').ok).toBe(false);
-    expect(validateBoardTitle('‮').ok).toBe(false);
+    expect(validateBoardTitle('\u202E').ok).toBe(false);
   });
 
   it('rejects titles over the limit', () => {
