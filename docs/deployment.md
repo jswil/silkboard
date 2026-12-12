@@ -27,9 +27,19 @@ staging automatically, and every GitHub release deploys to production after your
 
 ## 3. Cloudflare Pages
 
-1. Create a Pages project named `silkboard` using **Direct Upload**.
-2. Create an API token with only the **Cloudflare Pages: Edit** permission.
-3. Attach your domain (for example `silkboard.app` → production, `staging.silkboard.app` → the `staging` branch).
+The pipeline creates the Pages project on its first deploy, so you only need an account and a token.
+
+1. Sign up at dash.cloudflare.com and verify your email.
+2. Copy your **Account ID** (Account home → the account's menu → Copy account ID, or the right-hand
+   panel of Workers & Pages).
+3. Create an API token: My Profile → API Tokens → Create Token → **Create Custom Token**.
+   - Permissions: **Account → Cloudflare Pages → Edit** (nothing else)
+   - Account Resources: Include → your account
+   - Optional: set an expiry date and remind yourself to rotate it
+4. Until you buy a domain, the app lives at `https://silkboard.pages.dev` (production) and
+   `https://staging.silkboard.pages.dev` (staging). If the name `silkboard` is taken, Cloudflare adds a
+   suffix; check the real URL after the first deploy and update `APP_URL`.
+5. Later: add your domain to Cloudflare and attach it to the Pages project (Custom domains).
 
 ## 4. Expo
 
