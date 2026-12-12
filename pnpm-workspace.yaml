@@ -1,6 +1,6 @@
 packages:
-  - "apps/*"
-  - "packages/*"
+  - 'apps/*'
+  - 'packages/*'
 
 # Supply-chain protections
 # Don't install versions published less than 7 days ago (in minutes).

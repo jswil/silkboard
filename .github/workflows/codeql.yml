@@ -31,4 +31,15 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           queries: security-extended
+      # Private repos without GitHub Code Security can't upload results, so
+      # results are checked here instead and any finding fails the job.
       - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          upload: ${{ github.event.repository.private && 'never' || 'always' }}
+          output: sarif-results
+      - name: Fail on findings
+        run: |
+          count=$(jq '[.runs[].results[]] | length' sarif-results/*.sarif)
+          jq -r '.runs[].results[] | "\(.ruleId): \(.message.text) (\(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine))"' sarif-results/*.sarif
+          echo "CodeQL findings: $count"
+          test "$count" -eq 0
