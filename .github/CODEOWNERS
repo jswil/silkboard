@@ -1,0 +1,6 @@
+# Changes to security-sensitive areas need the owner's review.
+# Replace @OWNER with your GitHub username.
+*                     @OWNER
+/supabase/            @OWNER
+/.github/             @OWNER
+/apps/silkboard/public/_headers  @OWNER

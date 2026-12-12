@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      expo:
+        patterns:
+          [
+            'expo',
+            'expo-*',
+            '@expo/*',
+            'react',
+            'react-dom',
+            'react-native',
+            'react-native-*',
+            'jest-expo',
+          ]
+      dev-tools:
+        dependency-type: development
+    # Expo SDK upgrades are done deliberately, one SDK at a time.
+    ignore:
+      - dependency-name: 'expo'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,44 @@
+name: Mobile store release
+
+# Builds signed iOS and Android apps in the cloud and submits them to
+# TestFlight / Google Play internal testing (preview) or the stores (production).
+# Run this when native code or native config changes; JavaScript-only changes
+# ship over the air from the Deploy workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Build profile
+        type: choice
+        options: [preview, production]
+        default: preview
+      platform:
+        description: Platform
+        type: choice
+        options: [all, ios, android]
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ inputs.profile == 'production' && 'production' || 'staging' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm lint && pnpm typecheck && pnpm test
+      - uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # v9
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Build and submit
+        working-directory: apps/silkboard
+        run: npx eas-cli build --profile "$PROFILE" --platform "$PLATFORM" --auto-submit --non-interactive --no-wait
+        env:
+          PROFILE: ${{ inputs.profile }}
+          PLATFORM: ${{ inputs.platform }}

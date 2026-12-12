@@ -1,0 +1,3 @@
+10049	IGNORE	(Non-storable content: informational)
+10109	IGNORE	(Modern web application: informational)
+10055	IGNORE	(CSP style-src unsafe-inline: required by react-native-web styles; scripts remain self-only)
