@@ -64,6 +64,9 @@ and restrict it to release tags.
 | `APP_URL`                  | variable | `https://staging.silkboard.app` | `https://silkboard.app` |
 | `EAS_CHANNEL`              | variable | `preview`                       | `production`            |
 
+When every value above is in place, add a **repository** variable `DEPLOY_ENABLED` = `true`
+(Settings → Secrets and variables → Actions → Variables). Until then, deploys are skipped.
+
 ## How releases work
 
 1. Open a pull request → all checks run, plus CodeQL.

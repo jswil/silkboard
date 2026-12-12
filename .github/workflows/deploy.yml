@@ -9,6 +9,8 @@ name: Deploy
 #     vars:    SUPABASE_PROJECT_REF, EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_KEY,
 #              CLOUDFLARE_ACCOUNT_ID, PAGES_PROJECT, PAGES_BRANCH, APP_URL, EAS_CHANNEL
 #   "production" environment: required reviewers = you.
+#   Repository variable DEPLOY_ENABLED=true once all of the above is in place
+#   (until then, deploys are skipped instead of failing).
 
 on:
   push:
@@ -30,6 +32,7 @@ env:
 jobs:
   deploy:
     name: Deploy to ${{ github.event_name == 'release' && 'production' || 'staging' }}
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
